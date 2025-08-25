@@ -1,0 +1,31 @@
+<% layout("./Layouts/Boilerplate") %>
+<div class="container mt-4 mb-5">
+    <h2 class="text-center mb-4">Sold Items</h2>
+
+    <% if (soldItems.length === 0) { %>
+        <div class="alert alert-info text-center">You have no orders sold yet.</div>
+    <% } else { %>
+        <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4">
+            <% soldItems.forEach(item => { %>
+                <div class="col">
+                    <div class="card h-100 shadow rounded-4 border-0">
+                        <div class="card-header bg-light text-center rounded-top-4">
+                            <strong>Status: <%= item.status %></strong>
+                        </div>
+                        <div class="card-body text-center">
+                            <img src="<%= item.image.url %>" alt="product" class="img-fluid rounded shadow-sm mb-3" style="max-height: 150px;">
+                            <h5 class="card-title mb-2"><%= item.title %></h5>
+                            <p class="mb-1">Size: <%= item.size %></p>
+                            <p class="mb-1">Qty: <%= item.quantity %></p>
+                            <p class="mb-1">Price: ₹<%= item.price %> × <%= item.quantity %> = ₹<%= item.price * item.quantity %></p>
+                            <p class="mb-1">Order Date: <%= item.orderDate.toDateString() %></p>
+                        </div>
+                        <div class="card-footer bg-light text-center rounded-bottom-4">
+                            <a class="btn btn-dark edit-btn" href="/listings/sold/<%= item.id %>/edit">Edit</a>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } %>
+</div>

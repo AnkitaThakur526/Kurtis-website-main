@@ -1,0 +1,45 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/kurtis"><img src="/image/kurta.png" alt="Logo" class="fa-compas"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/kurtis">Discover</a>
+
+      </div>
+      <div class="navbar-nav ms-auto">
+        <!-- <a class="nav-link" href="/cart">add</a> -->
+
+
+        <a class="nav-link" href="/kurtis/contact">Contact</a>
+        <a class="nav-link" href="/kurtis/about">About</a>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Filter
+          </a>
+          <ul class="dropdown-menu">
+            <a class="dropdown-item <%= sort === 'price_asc' ? 'active' : '' %>" href="/kurtis/?sort=price_asc">Price: Low to
+              High</a>
+            <a class="dropdown-item <%= sort === 'price_desc' ? 'active' : '' %>" href="/kurtis/?sort=price_desc">Price: High
+              to Low</a>
+              <li><a class="dropdown-item <%= sort === 'latest' ? 'active' : '' %>" href="/kurtis/?sort=latest">Newest First</a></li>
+            <a class="dropdown-item <%= sort === 'latest' ? 'active' : '' %>" href="/kurtis">Clear</a>
+
+          </ul>
+
+        </li>
+        <% if(!currUser) {%>
+          <a class="nav-link" href="/signup">SignUp</a>
+          <a class="nav-link" href="/login">LogIn</a>
+          <% } %>
+            <% if(currUser) { %>
+              <a href="/cart/orders" class="nav-link">Order</a>
+              <a class="nav-link" href="/logout">Log out</a>
+              <% } %>
+                <a class="nav-link" href="/cart"><i class="fa-solid fa-cart-shopping" style="color: #a0e31b;"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>

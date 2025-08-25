@@ -1,0 +1,37 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurtis</title>
+</head> -->
+<% layout("./Layouts/Boilerplate") %>
+
+    <body>
+        <!-- <h3 class="mt-3">All Listings</h3> -->
+        <!-- <form method="GET" action="./listings/new">
+        <button>Create New Listing</button>
+    </form> -->
+        <div class="row row-cols-lg-4 mt-2 row-cols-md-3 row-cols-sm-2 row-cols-xm-1 ">
+            <% const listingsToShow = userListing || allListings; %>
+            <% for(let listing of listingsToShow){ %>
+                <a href="/listings/<%= listing._id%>" class="listing-links">
+                    <div class="card listing-card col mt-2">
+                        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"
+                            style="height: 20rem;">
+                        <div class="card-img-overlay">abc</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b>
+                                    <%= listing.title %>
+                                </b>
+                            </p>
+                            <div class="mt-1 mb-2"> &#8377; <%= listing.price.toLocaleString("en-IN") %>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <% } %>
+        </div>
+    </body>
+    <!-- </html> -->

@@ -1,0 +1,42 @@
+<% layout("./Layouts/UserBoilerplate") %>
+
+<div class="container mt-4 mb-5">
+  <h2 class="text-center mb-4">My Orders</h2>
+
+  <% if (orders.length === 0) { %>
+    <div class="alert alert-info text-center">You have no orders yet.</div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <% orders.forEach(order => { %>
+        <div class="col">
+          <a href="/cart/orders/<%= order._id %>/details" class="text-decoration-none text-dark">
+            <div class="card h-100 shadow rounded-4 border-0">
+              <div class="card-body text-center">
+
+                <% order.items.forEach(item => { %>
+                  <!-- Product Title -->
+                  <h5 class="text-primary fw-semibold mb-2"><%= item.title %></h5>
+
+                  <!-- Product Image -->
+                  <div class="mb-3">
+                    <img src="<%= item.image.url %>" alt="product" class="img-fluid rounded shadow-sm" style="max-height: 150px; object-fit: contain;">
+                  </div>
+                <% }) %>
+
+                <!-- Order Status -->
+                <p class="mb-1"><strong>Status:</strong> <%= order.status %></p>
+
+                <!-- Divider -->
+                <hr class="my-3">
+
+                <!-- Total Amount -->
+                <div class="fw-bold m-3">Total: ₹<%= order.totalAmount %></div>
+
+              </div>
+            </div>
+          </a>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

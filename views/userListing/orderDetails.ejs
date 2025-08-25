@@ -1,0 +1,42 @@
+<% layout("./Layouts/UserBoilerplate") %>
+    <div class="container mt-2 mb-4">
+
+        <h3 class="heading-show text-center">
+            <%= order.items[0].title %>
+        </h3>
+        <div class="progress-container">
+            <% statusSteps.forEach((step, index)=> {
+                let className = '';
+                if (index <= currentStepIndex) className='progress-step completed' ; else if (index===currentStepIndex)
+                    className='progress-step current' ; else className='progress-step' ; %>
+                    <div class="<%= className %>">
+                        <div class="step-circle">
+                            <%= index + 1 %>
+                        </div>
+                        <div class="step-title">
+                            <%= step %>
+                        </div>
+                    </div>
+                    <% }); %>
+        </div>
+        <!-- Responsive flex container -->
+        <div class="detail-flex-wrapper d-flex flex-md-row flex-column flex-nowrap overflow-auto gap-3 p-3">
+            <div class="col-md-5 col-12 mb-4 d-flex justify-content-center">
+                <img src="<%= order.items[0].image.url %>" class="img-fluid show-img" alt="listing_image">
+            </div>
+            <div class="flex-item">
+                <div class="card list-card show-card mb-3">
+                    <div class="card-body">
+                        <p class="card-text"><b>Order Id:</b> <%= order._id %><br></p>
+                        <p class="card-text"><b>Plcaed At:</b> <%= order.createdAt.toLocaleString("en-IN") %><br></p>
+                        <p class="card-text"><b>Quantity:</b> <%= order.items[0].quantity %><br></p>
+                        <p class="card-text"><b>Size:</b> <%= order.items[0].size %><br></p>
+                        <p class="card-text"><b>Price:</b> <%= order.items[0].price %><br></p>
+                        <p class="card-text"><b>Total Amount:</b> &nbsp; <%= order.items[0].quantity %> &times; <%= order.items[0].price %> &nbsp; &equals; &nbsp;   ₹ <%= order.totalAmount.toLocaleString("en-IN") %><br></p>
+                        
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

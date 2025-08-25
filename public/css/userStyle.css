@@ -1,0 +1,321 @@
+body{
+    font-family:"Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container{
+    flex: 1;
+}
+
+/* navbar */
+.navbar{
+    height: 5;
+    background-color: white;
+}
+.fa-compas{
+    height: 50px; 
+    width: 50px;
+}
+.nav-link{
+color: #222222 !important;
+font-size: large !important;
+font-weight: 500 !important;
+}
+.nav-link:hover{
+    font-size: larger !important;
+    font-weight: 700 !important;
+}
+/*footer*/
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+    margin-left: 0.5rem;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+.f-info-links ,.f-info-social , .f-info-brand{
+    width: 100%;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222222 !important;
+}
+
+.f-info-social i{
+    font-size: 1.2rem;
+    margin-right: 1rem;
+}
+.f-info{
+    text-align: center;
+    display: flex;
+    height: 8rem;
+    background-color: #ebebeb;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+/* cards */
+.row{
+    padding: 0 !important;
+    margin: 0 !important;
+}
+/* .set-pad{
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+} */
+.listing-card{
+    border: none !important;
+    margin-bottom: 0 0 2rem 0rem !important;
+}
+.listing-card:hover{
+    border: 0;
+    box-shadow:  0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+    background-color: white;
+    border: #f78c8b 1px solid !important;
+    
+}
+.card-img-top{
+    border-radius:1rem !important ;
+    width: 100% !important;
+    object-fit: contain !important;
+}
+.card-body{
+    padding: 0 !important;
+}
+.card-text p{
+    font-weight: 400 !important;
+}
+.listing-links{
+    text-decoration: none !important;
+}
+
+/* card effect */
+.card-img-overlay{
+    opacity: 0;
+}
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+/* New kurti add */
+.add-btn{
+    background-color: #f7a7a6 !important;
+    border: none !important;
+}
+/* edit page */
+.edit-btn{
+    background-color: #f7a7a6 !important;
+    border: none !important;
+}
+/* show page */
+.show-img {
+    height: 20vh;
+    object-fit: cover;
+    width: 200px; /* fixed width for scrollable layout */
+    border-radius: 10px;
+}
+
+.btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; /* Ensures buttons stack on small screens */
+    margin: 0 auto;   /* Center the whole block */
+}
+
+
+.show-card {
+    padding: 20px;
+    min-width: 250px; /* ensure horizontal space */
+}
+
+.detail-flex-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.flex-item {
+    flex-shrink: 0; /* prevent shrinking */
+}
+.heading-show{
+    color:#f7a7a6;
+}
+
+/* .detail{
+    display: flex !important;
+} */
+
+.cart-head{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+/* Size stya */
+
+.list-card{
+    border: none !important;
+    margin: 0 0 2rem 0rem !important;
+}
+/* filter icon */
+.fa-cart-shopping{
+    font-size: 1.5rem;
+    margin-top: 0.3rem;
+}
+.fa-cart-shopping:hover{
+    font-size: 1.75rem;
+    color: #f78c8b !important;
+}
+.contact-main {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.contact-main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url(/image/kurta.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.1;
+  z-index: -1;
+  background-color: #f7a7a6ac;
+  border-radius: 2rem;
+}
+
+.contact-inp, .contact-text {
+  transition: border 0.3s, box-shadow 0.3s !important;
+}
+.contact-inp:focus, .contact-text:focus {
+  border-color: #f7a7a6 !important;
+  box-shadow: 0 0 5px rgba(247, 167, 166, 0.5) !important;
+  outline: none !important;
+}
+
+.submit-btn {
+  transition: #f78c8b 0.3s ease !important;
+  background-color: #f78c8b !important;
+  border: #f78c8b !important;
+}
+.submit-btn:hover {
+  background-color: #a0e31b !important;
+  border: #a0e31b !important;
+}
+/* Size css */
+.size-selector label {
+  display: inline-block;
+  border: 2px solid #ccc;
+  padding: 7px 10px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+.size-selector input[type="radio"] {
+  display: none;
+}
+.size-selector input[type="radio"]:checked + label {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+  font-weight: bold;
+}
+/* Quantity button styling */
+.quantity-btn {
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-block;
+  padding: 4px 10px;
+  margin: 0 5px;
+  border-radius: 4px;
+  transition: background-color 0.3s, color 0.3s;
+  user-select: none;
+}
+
+.quantity-btn.plus.clicked {
+  background-color: #d4edda;
+  color: green;
+}
+
+.quantity-btn.minus.clicked {
+  background-color: #f8d7da;
+  color: red;
+}
+.order-details{
+    text-decoration: none !important;
+} 
+/* Progress bar style */
+ .progress-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    max-width: 800px !important;
+    margin: 50px auto !important;
+    position: relative !important;
+  }
+
+  .progress-step {
+    position: relative !important;
+    text-align: center !important;
+    flex: 1 !important;
+  }
+
+  .progress-step:not(:last-child)::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 15px !important;
+    left: 50% !important;
+    right: -50% !important;
+    height: 2px !important;
+    background-color: #ccc !important;
+    z-index: -1 !important;
+  }
+
+  .progress-step.completed:not(:last-child)::after {
+    background-color: #4CAF50 !important;
+  }
+
+  .step-circle {
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    background-color: #ccc !important;
+    color: white !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: bold !important;
+    z-index: 1 !important;
+    position: relative !important;
+  }
+
+  .step-title {
+    margin-top: 8px !important;
+    font-size: 14px !important;
+  }
+
+  .completed .step-circle {
+    background-color: #4CAF50 !important;
+  }
+
+  .current .step-circle {
+    background-color: #999 !important;
+  }
+
+  .current .step-title {
+    font-weight: bold !important;
+  }
